@@ -457,10 +457,10 @@ Java_org_tpkarras_basicoboe_Stream_readInput(JNIEnv *env, jobject thiz) {
     }
 
     if (format == oboe::AudioFormat::Float) {
-        std::vector<float *> tempBuffer(totalSamples);
-        Fifo::inputFifo->read(tempBuffer.data(), framesPerBurst);
+        float* tempBuffer[totalSamples];
+        Fifo::inputFifo->read(tempBuffer, framesPerBurst);
 
-        jobject resultJava = env->NewDirectByteBuffer(tempBuffer.data(),
+        jobject resultJava = env->NewDirectByteBuffer(tempBuffer,
                                                       totalSamples * sizeof(float));
 
         if (!resultJava) {
@@ -471,10 +471,10 @@ Java_org_tpkarras_basicoboe_Stream_readInput(JNIEnv *env, jobject thiz) {
 
         return resultJava;
     } else if (format == oboe::AudioFormat::I32) {
-        std::vector<int32_t *> tempBuffer(totalSamples);
-        Fifo::inputFifo->read(tempBuffer.data(), framesPerBurst);
+        int32_t* tempBuffer[totalSamples];
+        Fifo::inputFifo->read(tempBuffer, framesPerBurst);
 
-        jobject resultJava = env->NewDirectByteBuffer(tempBuffer.data(),
+        jobject resultJava = env->NewDirectByteBuffer(tempBuffer,
                                                       totalSamples * sizeof(int32_t));
 
         if (!resultJava) {
@@ -485,10 +485,10 @@ Java_org_tpkarras_basicoboe_Stream_readInput(JNIEnv *env, jobject thiz) {
 
         return resultJava;
     } else if (format == oboe::AudioFormat::I16) {
-        std::vector<int16_t *> tempBuffer(totalSamples);
-        Fifo::inputFifo->read(tempBuffer.data(), framesPerBurst);
+        int16_t* tempBuffer[totalSamples];
+        Fifo::inputFifo->read(tempBuffer, framesPerBurst);
 
-        jobject resultJava = env->NewDirectByteBuffer(tempBuffer.data(),
+        jobject resultJava = env->NewDirectByteBuffer(tempBuffer,
                                                       totalSamples * sizeof(int16_t));
 
         if (!resultJava) {
@@ -499,10 +499,10 @@ Java_org_tpkarras_basicoboe_Stream_readInput(JNIEnv *env, jobject thiz) {
 
         return resultJava;
     } else {
-        std::vector<uint8_t *> tempBuffer(totalSamples);
-        Fifo::inputFifo->read(tempBuffer.data(), framesPerBurst);
+        uint8_t* tempBuffer[totalSamples];
+        Fifo::inputFifo->read(tempBuffer, framesPerBurst);
 
-        jobject resultJava = env->NewDirectByteBuffer(tempBuffer.data(),
+        jobject resultJava = env->NewDirectByteBuffer(tempBuffer,
                                                       totalSamples * sizeof(uint8_t));
 
         if (!resultJava) {
