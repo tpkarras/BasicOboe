@@ -9,14 +9,14 @@ afterEvaluate {
             register<MavenPublication>("debug") {
                 groupId = "org.tpkarras"
                 artifactId = "BasicOboe"
-                version = "0.0.2-debug"
+                version = "0.0.3-debug"
 
                 from(components["debug"])
             }
             register<MavenPublication>("release") {
                 groupId = "org.tpkarras"
                 artifactId = "BasicOboe"
-                version = "0.0.2"
+                version = "0.0.3"
 
                 from(components["release"])
             }
